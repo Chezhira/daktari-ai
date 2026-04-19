@@ -1,0 +1,29 @@
+# Daktari AI - Requirements
+# Install with: pip install -r requirements.txt
+
+# Core RAG
+langchain==0.3.14
+langchain-community==0.3.14
+langchain-chroma==0.1.4
+chromadb==0.5.23
+
+# Embeddings (small, fast, offline-friendly)
+sentence-transformers==3.3.1
+
+# PDF processing
+pypdf==5.1.0
+pdfplumber==0.11.4
+
+# LLM via Ollama (local Gemma 4)
+ollama==0.4.4
+
+# Multimodal image handling
+Pillow==11.0.0
+
+# UI
+gradio==5.9.1
+
+# Utilities
+python-dotenv==1.0.1
+requests==2.32.3
+tqdm==4.67.1

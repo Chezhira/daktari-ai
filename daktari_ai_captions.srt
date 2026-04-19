@@ -1,0 +1,44 @@
+1
+00:00:14,000 --> 00:00:25,000
+This is the last mile of global health.
+And it's where we built Daktari AI.
+
+2
+00:00:25,000 --> 00:00:50,000
+Over 1M Community Health Workers serve
+Sub-Saharan Africa with no specialist to call.
+Daktari AI changes that.
+
+3
+00:00:50,000 --> 00:01:05,000
+Powered by Gemma 4 · Grounded in WHO & MSF guidelines
+Multilingual · Offline-first · Multimodal
+
+4
+00:01:05,000 --> 00:01:30,000
+Fever + fast breathing = danger signs.
+Gemma 4 retrieves WHO guidelines and flags
+an urgent referral with the source cited.
+
+5
+00:01:30,000 --> 00:01:55,000
+Same question in Swahili.
+Gemma 4 responds natively — no translation layer.
+Six African languages supported.
+
+6
+00:01:55,000 --> 00:02:20,000
+A CHW photographs a rash.
+Gemma 4's vision analyses the image
+alongside the clinical question.
+
+7
+00:02:20,000 --> 00:02:45,000
+Query → ChromaDB → WHO/MSF guidelines → Gemma 4.
+Every answer is traceable to a real source.
+Runs fully offline — zero internet required.
+
+8
+00:02:45,000 --> 00:03:00,000
+Built for the village.
+Gemma 4 makes that phone a clinical partner.

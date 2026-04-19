@@ -1,0 +1,6 @@
+﻿chroma_db/
+data/guidelines/
+*.mp4
+__pycache__/
+*.pyc
+.env
