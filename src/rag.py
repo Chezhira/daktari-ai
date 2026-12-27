@@ -121,10 +121,21 @@ def query_daktari(
           "language":     str,
         }
     """
-    import ollama
+    def hold():
+        return dict(answer="No verified response available. Refer for clinical review.",
+                    sources=[], urgent=True, language=language, review_required=True)
 
-    # 1. Retrieve relevant guidelines
-    context, sources = retrieve_context(vectorstore, question)
+    if not question.strip() or check_danger_signs(question):
+        return hold()
+    try:
+        context, sources = retrieve_context(vectorstore, question)
+    except Exception:
+        return hold()
+    if not context.strip() or not sources or any(
+        str(s.get("source") or "").strip().lower() in {"", "unknown", "?"}
+        or not s["excerpt"].rstrip("…").strip() for s in sources
+    ):
+        return hold()
 
     # 2. Build system prompt with retrieved context
     system = SYSTEM_PROMPT.format(context=context)
@@ -163,15 +174,20 @@ def query_daktari(
         messages.append({"role": "user", "content": question})
 
     # 5. Call Gemma 4 via the auto-detected backend (Kaggle or local Ollama)
-    from src.llm import get_llm
-    llm = get_llm()
-    answer = llm.chat(messages, temperature=0.2, max_new_tokens=1024)
+    try:
+        from src.llm import get_llm
+        answer = get_llm().chat(messages, temperature=0.2, max_new_tokens=1024)
+    except Exception:
+        return hold()
+    if not isinstance(answer, str) or not answer.strip() or check_danger_signs(answer):
+        return hold()
 
     # 6. Check for danger signs in both question and answer
     urgent = check_danger_signs(question) or check_danger_signs(answer)
 
     return {
-        "answer":   answer,
+        "answer":   "Draft for clinical review only. " + answer,
+        "review_required": True,
         "sources":  sources,
         "urgent":   urgent,
         "language": language,
